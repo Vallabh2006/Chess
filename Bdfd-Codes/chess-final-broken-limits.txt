@@ -1,0 +1,648 @@
+$c[Trigger: onInteraction ($authorID-chessbot-1..4) - WIP Exceeds BDFD Limits]
+$c[Description: Experimental final-move handler with Knight/Bishop validation (exceeds BDFD limits).]
+
+$nomention
+
+
+$textSplit[$customID;-]
+$if[$splitText[1]-$splitText[2]==$authorID-chessbot]
+
+$var[𝕓𝕝𝕒𝕔𝕜𝕡𝕪𝕒𝕕𝕒1;blackpyada1] $var[blackpyada11;<:1000007305:1299974065578184754>] $var[blackpyada12;<:1000007304:1299974053272227951>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕡𝕪𝕒𝕕𝕒2;blackpyada2] $var[blackpyada21;<:1000007305:1299974065578184754>] $var[blackpyada22;<:1000007304:1299974053272227951>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕡𝕪𝕒𝕕𝕒3;blackpyada3] $var[blackpyada31;<:1000007305:1299974065578184754>] $var[blackpyada32;<:1000007304:1299974053272227951>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕡𝕪𝕒𝕕𝕒4;blackpyada4] $var[blackpyada41;<:1000007305:1299974065578184754>] $var[blackpyada42;<:1000007304:1299974053272227951>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕡𝕪𝕒𝕕𝕒5;blackpyada5] $var[blackpyada51;<:1000007305:1299974065578184754>] $var[blackpyada52;<:1000007304:1299974053272227951>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕡𝕪𝕒𝕕𝕒6;blackpyada6] $var[blackpyada61;<:1000007305:1299974065578184754>] $var[blackpyada62;<:1000007304:1299974053272227951>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕡𝕪𝕒𝕕𝕒7;blackpyada7] $var[blackpyada71;<:1000007305:1299974065578184754>] $var[blackpyada72;<:1000007304:1299974053272227951>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕡𝕪𝕒𝕕𝕒8;blackpyada8] $var[blackpyada81;<:1000007305:1299974065578184754>] $var[blackpyada82;<:1000007304:1299974053272227951>]
+
+$var[𝕨𝕙𝕚𝕥𝕖𝕡𝕪𝕒𝕕𝕒1;whitepyada1] $var[whitepyada11;<:1000007307:1299974090882285590>] $var[whitepyada12;<:1000007306:1299974078068691056>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕡𝕪𝕒𝕕𝕒2;whitepyada2] $var[whitepyada21;<:1000007307:1299974090882285590>] $var[whitepyada22;<:1000007306:1299974078068691056>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕡𝕪𝕒𝕕𝕒3;whitepyada3] $var[whitepyada31;<:1000007307:1299974090882285590>] $var[whitepyada32;<:1000007306:1299974078068691056>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕡𝕪𝕒𝕕𝕒4;whitepyada4] $var[whitepyada41;<:1000007307:1299974090882285590>] $var[whitepyada42;<:1000007306:1299974078068691056>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕡𝕪𝕒𝕕𝕒5;whitepyada5] $var[whitepyada51;<:1000007307:1299974090882285590>] $var[whitepyada52;<:1000007306:1299974078068691056>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕡𝕪𝕒𝕕𝕒6;whitepyada6] $var[whitepyada61;<:1000007307:1299974090882285590>] $var[whitepyada62;<:1000007306:1299974078068691056>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕡𝕪𝕒𝕕𝕒7;whitepyada7] $var[whitepyada71;<:1000007307:1299974090882285590>] $var[whitepyada72;<:1000007306:1299974078068691056>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕡𝕪𝕒𝕕𝕒8;whitepyada8] $var[whitepyada81;<:1000007307:1299974090882285590>] $var[whitepyada82;<:1000007306:1299974078068691056>]
+
+$var[𝕓𝕝𝕒𝕔𝕜𝕣𝕒𝕛𝕒;blackraja]       $var[blackraja1;<:1000007301:1299974015791923201>]   $var[blackraja2;<:1000007300:1299974001279500298>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕨𝕒𝕫𝕖𝕖𝕣;blackwazeer]  $var[blackwazeer1;<:1000007296:1299973939727962154>] $var[blackwazeer2;<:1000007295:1299973923844395008>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕦𝕟𝕥𝕙1;blackunth1]    $var[blackunth11;<:1000007292:1299973858744471635>]  $var[blackunth12;<:1000007291:1299973811726323784>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕦𝕟𝕥𝕙2;blackunth2]    $var[blackunth21;<:1000007292:1299973858744471635>]  $var[blackunth22;<:1000007291:1299973811726323784>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕘𝕙𝕠𝕕𝕒1;blackghoda1]  $var[blackghoda11;<:1000007288:1299973748363104338>] $var[blackghoda12;<:1000007287:1299973720885956710>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕘𝕙𝕠𝕕𝕒2;blackghoda2]  $var[blackghoda21;<:1000007288:1299973748363104338>] $var[blackghoda22;<:1000007287:1299973720885956710>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕙𝕒𝕥𝕙𝕚1;blackhathi1]   $var[blackhathi11;<:1000007284:1299973629739667516>] $var[blackhathi12;<:1000007283:1299973609455878204>]
+$var[𝕓𝕝𝕒𝕔𝕜𝕙𝕒𝕥𝕙𝕚2;blackhathi2]   $var[blackhathi21;<:1000007284:1299973629739667516>] $var[blackhathi22;<:1000007283:1299973609455878204>]
+
+$var[𝕨𝕙𝕚𝕥𝕖𝕣𝕒𝕛𝕒;whiteraja]      $var[whiteraja1;<:1000007303:1299974041729372191>]   $var[whiteraja2;<:1000007302:1299974029846777856>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕨𝕒𝕫𝕖𝕖𝕣;whitewazeer] $var[whitewazeer1;<:1000007299:1299973973660008489>]  $var[whitewazeer2;<:1000007297:1299973957071667220>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕦𝕟𝕥𝕙1;whiteunth1]   $var[whiteunth11;<:1000007294:1299973896652591155>]  $var[whiteunth12;<:1000007293:1299973876817592390>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕦𝕟𝕥𝕙2;whiteunth2]   $var[whiteunth21;<:1000007294:1299973896652591155>]  $var[whiteunth22;<:1000007293:1299973876817592390>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕘𝕙𝕠𝕕𝕒1;whiteghoda1] $var[whiteghoda11;<:1000007290:1299973788221440010>] $var[whiteghoda12;<:1000007289:1299973768847822872>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕘𝕙𝕠𝕕𝕒2;whiteghoda2] $var[whiteghoda21;<:1000007290:1299973788221440010>] $var[whiteghoda22;<:1000007289:1299973768847822872>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕙𝕒𝕥𝕙𝕚1;whitehathi1]  $var[whitehathi11;<:1000007286:1299973664955174952>] $var[whitehathi12;<:1000007285:1299973645950783539>]
+$var[𝕨𝕙𝕚𝕥𝕖𝕙𝕒𝕥𝕙𝕚2;whitehathi2]  $var[whitehathi21;<:1000007286:1299973664955174952>] $var[whitehathi22;<:1000007285:1299973645950783539>]
+
+$var[𝕓𝕝𝕒𝕟𝕜1;blank1] $var[blank1;<:1000007336:1299974136642404373>]
+$var[𝕓𝕝𝕒𝕟𝕜2;blank2] $var[blank2;<:1000007334:1299974126567686144>]
+
+$var[lastmove1;<:1000007232:1299379284502122527>] 
+$var[𝕓𝕝𝕒𝕟𝕜;blank]
+$var[lastmove2;<:1000007232:1299379284502122527>]
+
+$var[0 0;1]
+$var[8 1;1] $var[8 2;2] $var[8 3;3] $var[8 4;4] $var[8 5;5] $var[8 6;6] $var[8 7;7] $var[8 8;8]
+$var[7 1;9] $var[7 2;10] $var[7 3;11] $var[7 4;12] $var[7 5;13] $var[7 6;14] $var[7 7;15] $var[7 8;16]
+$var[6 1;17] $var[6 2;18] $var[6 3;19] $var[6 4;20] $var[6 5;21] $var[6 6;22] $var[6 7;23] $var[6 8;24]
+$var[5 1;25] $var[5 2;26] $var[5 3;27] $var[5 4;28] $var[5 5;29] $var[5 6;30] $var[5 7;31] $var[5 8;32]
+$var[4 1;33] $var[4 2;34] $var[4 3;35] $var[4 4;36] $var[4 5;37] $var[4 6;38] $var[4 7;39] $var[4 8;40]
+$var[3 1;41] $var[3 2;42] $var[3 3;43] $var[3 4;44] $var[3 5;45] $var[3 6;46] $var[3 7;47] $var[3 8;48]
+$var[2 1;49] $var[2 2;50] $var[2 3;51] $var[2 4;52] $var[2 5;53] $var[2 6;54] $var[2 7;55] $var[2 8;56]
+$var[1 1;57] $var[1 2;58] $var[1 3;59] $var[1 4;60] $var[1 5;61] $var[1 6;62] $var[1 7;63] $var[1 8;64]
+
+$var[57;8 1] $var[58;8 2] $var[59;8 3] $var[60;8 4] $var[61;8 5] $var[62;8 6] $var[63;8 7] $var[64;8 1]
+$var[49;7 1] $var[50;7 2] $var[51;7 3] $var[52;7 4] $var[53;7 5] $var[54;7 6] $var[55;7 7] $var[56;7 8]
+$var[41;6 1] $var[42;6 2] $var[43;6 3] $var[44;6 4] $var[45;6 5] $var[46;6 6] $var[47;6 7] $var[48;6 8]
+$var[33;5 1] $var[34;5 2] $var[35;5 3] $var[36;5 4] $var[37;5 5] $var[38;5 6] $var[39;5 7] $var[40;5 8]
+$var[25;4 1] $var[26;4 2] $var[27;4 3] $var[28;4 4] $var[29;4 5] $var[30;4 6] $var[31;4 7] $var[32;4 8]
+$var[17;3 1] $var[18;3 2] $var[19;3 3] $var[20;3 4] $var[21;3 5] $var[22;3 6] $var[23;3 7] $var[24;3 8]
+$var[9;2 1] $var[10;2 2] $var[11;2 3] $var[12;2 4] $var[13;2 5] $var[14;2 6] $var[15;2 7] $var[16;2 8]
+$var[1;1 1] $var[2;1 2] $var[3;1 3] $var[4;1 4] $var[5;1 5] $var[6;1 6] $var[7;1 7] $var[8;1 8]
+
+
+$var[a8;1]  $var[b8;2]  $var[c8;3]  $var[d8;4]  $var[e8;5]  $var[f8;6]  $var[g8;7]  $var[h8;8]
+$var[a7;9]  $var[b7;10] $var[c7;11] $var[d7;12] $var[e7;13] $var[f7;14] $var[g7;15] $var[h7;16]
+$var[a6;17] $var[b6;18] $var[c6;19] $var[d6;20] $var[e6;21] $var[f6;22] $var[g6;23] $var[h6;24]
+$var[a5;25] $var[b5;26] $var[c5;27] $var[d5;28] $var[e5;29] $var[f5;30] $var[g5;31] $var[h5;32]
+$var[a4;33] $var[b4;34] $var[c4;35] $var[d4;36] $var[e4;37] $var[f4;38] $var[g4;39] $var[h4;40]
+$var[a3;41] $var[b3;42] $var[c3;43] $var[d3;44] $var[e3;45] $var[f3;46] $var[g3;47] $var[h3;48]
+$var[a2;49] $var[b2;50] $var[c2;51] $var[d2;52] $var[e2;53] $var[f2;54] $var[g2;55] $var[h2;56]
+$var[a1;57] $var[b1;58] $var[c1;59] $var[d1;60] $var[e1;61] $var[f1;62] $var[g1;63] $var[h1;64]
+
+$var[black100;blank\;blank\;blackpyada1\;blackpyada2\;blackpyada3\;blackpyada4\;blackpyada5\;blackpyada6\;blackpyada7\;blackpyada8\;blackraja\;blackhathi1\;blackhathi2\;blackhathi3\;blackhathi4\;blackhathi5\;blackhathi6\;blackhathi7\;blackhathi8\;blackhathi9\;blackhathi10\;blackghoda1\;blackghoda2\;blackghoda3\;blackghoda4\;blackghoda5\;blackghoda6\;blackghoda7\;blackghoda8\;blackghoda9\;blackghoda10\;blackunth1\;blackunth2\;blackunth3\;blackunth4\;blackunth5\;blackunth6\;blackunth7\;blackunth8\;blackunth9\;blackunth10\;blackwazeer1\;blackwazeer2\;blackwazeer3\;blackwazeer4\;blackwazeer5\;blackwazeer6\;blackwazeer7\;blackwazeer8\;blackwazeer9]
+
+$if[$checkContains[$message;1 1;2 1;3 1;4 1;5 1;6 1;7 1;8 1;1 2;2 2;3 2;4 2;5 2;6 2;7 2;8 2;1 3;2 3;3 3;4 3;5 3;6 3;7 3;8 3;1 4;2 4;3 4;4 4;5 4;6 4;7 4;8 4;1 5;2 5;3 5;4 5;5 5;6 5;7 5;8 5;1 6;2 6;3 6;4 6;5 6;6 6;7 6;8 6;1 7;2 7;3 7;4 7;5 7;6 7;7 7;8 7;1 8;2 8;3 8;4 8;5 8;6 8;7 8;8 8]==true]
+$textSplit[$getUserVar[turn]; ]
+$if[$splitText[1]==Final]
+
+$textSplit[$message; ]
+$var[row;$splitText[1]] $var[column;$splitText[2]]
+$textSplit[$getUserVar[Initial Position]; ]
+$var[row1;$splitText[1]] $var[column2;$splitText[2]]
+     $textSplit[$getUserVar[piece position]; ]
+     $var[hathi1;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-1]]]$catchwhitepyada1$endtry]
+     $var[hathi2;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-2]]]$catchwhitepyada1$endtry]
+     $var[hathi3;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-3]]]$catchwhitepyada1$endtry]
+     $var[hathi4;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-4]]]$catchwhitepyada1$endtry]
+     $var[hathi5;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-5]]]$catchwhitepyada1$endtry]
+     $var[hathi6;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-6]]]$catchwhitepyada1$endtry]
+     $var[hathi7;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-7]]]$catchwhitepyada1$endtry]
+     $var[some number 1;$sqrt[$multi[$sub[$var[column];$var[column2]];$multi[$sub[$var[column];$var[column2]]]]]]
+     $var[hathi15;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];1]]]$catchwhitepyada1$endtry]
+     $var[hathi16;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];2]]]$catchwhitepyada1$endtry]
+     $var[hathi17;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];3]]]$catchwhitepyada1$endtry]
+     $var[hathi18;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];4]]]$catchwhitepyada1$endtry]
+     $var[hathi19;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];5]]]$catchwhitepyada1$endtry]
+     $var[hathi20;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];6]]]$catchwhitepyada1$endtry]
+     $var[hathi21;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];7]]]$catchwhitepyada1$endtry]
+
+     $var[hathi8;$try$splitText[$var[$sum[$var[row1];1] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi9;$try$splitText[$var[$sum[$var[row1];2] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi10;$try$splitText[$var[$sum[$var[row1];3] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi11;$try$splitText[$var[$sum[$var[row1];4] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi12;$try$splitText[$var[$sum[$var[row1];5] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi13;$try$splitText[$var[$sum[$var[row1];6] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi14;$try$splitText[$var[$sum[$var[row1];7] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[some number 2;$sqrt[$multi[$sub[$var[row];$var[row1]];$multi[$sub[$var[row];$var[row1]]]]]]
+     $var[hathi22;$try$splitText[$var[$sum[$var[row1];-1] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi23;$try$splitText[$var[$sum[$var[row1];-2] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi24;$try$splitText[$var[$sum[$var[row1];-3] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi25;$try$splitText[$var[$sum[$var[row1];-4] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi26;$try$splitText[$var[$sum[$var[row1];-5] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi27;$try$splitText[$var[$sum[$var[row1];-6] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi28;$try$splitText[$var[$sum[$var[row1];-7] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+
+     $var[unth1;$try$splitText[$var[$sum[$var[row1];1] $sum[$var[column2];-1]]]$catchwhitepyada1$endtry]
+     $var[unth2;$try$splitText[$var[$sum[$var[row1];2] $sum[$var[column2];-2]]]$catchwhitepyada1$endtry]
+     $var[unth3;$try$splitText[$var[$sum[$var[row1];3] $sum[$var[column2];-3]]]$catchwhitepyada1$endtry]
+     $var[unth4;$try$splitText[$var[$sum[$var[row1];4] $sum[$var[column2];-4]]]$catchwhitepyada1$endtry]
+     $var[unth5;$try$splitText[$var[$sum[$var[row1];5] $sum[$var[column2];-5]]]$catchwhitepyada1$endtry]
+     $var[unth6;$try$splitText[$var[$sum[$var[row1];6] $sum[$var[column2];-6]]]$catchwhitepyada1$endtry]
+     $var[unth7;$try$splitText[$var[$sum[$var[row1];7] $sum[$var[column2];-7]]]$catchwhitepyada1$endtry]
+     $var[some number 3;$sqrt[$multi[$sub[$var[row];$var[row1]];$sub[$var[row];$var[row1]]]]]
+     $var[unth15;$try$splitText[$var[$sum[$var[row1];-1] $sub[$var[column2];1]]]$catchwhitepyada1$endtry]
+     $var[unth16;$try$splitText[$var[$sum[$var[row1];-2] $sub[$var[column2];2]]]$catchwhitepyada1$endtry]
+     $var[unth17;$try$splitText[$var[$sum[$var[row1];-3] $sub[$var[column2];3]]]$catchwhitepyada1$endtry]
+     $var[unth18;$try$splitText[$var[$sum[$var[row1];-4] $sub[$var[column2];4]]]$catchwhitepyada1$endtry]
+     $var[unth19;$try$splitText[$var[$sum[$var[row1];-5] $sub[$var[column2];5]]]$catchwhitepyada1$endtry]
+     $var[unth20;$try$splitText[$var[$sum[$var[row1];-6] $sub[$var[column2];6]]]$catchwhitepyada1$endtry]
+     $var[unth21;$try$splitText[$var[$sum[$var[row1];-7] $sub[$var[column2];7]]]$catchwhitepyada1$endtry]
+
+     $var[unth8;$try$splitText[$var[$sum[$var[row1];1] $sum[$var[column2];1]]]$catchwhitepyada1$endtry]
+     $var[unth9;$try$splitText[$var[$sum[$var[row1];2] $sum[$var[column2];2]]]$catchwhitepyada1$endtry]
+     $var[unth10;$try$splitText[$var[$sum[$var[row1];3] $sum[$var[column2];3]]]$catchwhitepyada1$endtry]
+     $var[unth11;$try$splitText[$var[$sum[$var[row1];4] $sum[$var[column2];4]]]$catchwhitepyada1$endtry]
+     $var[unth12;$try$splitText[$var[$sum[$var[row1];5] $sum[$var[column2];5]]]$catchwhitepyada1$endtry]
+     $var[unth13;$try$splitText[$var[$sum[$var[row1];6] $sum[$var[column2];6]]]$catchwhitepyada1$endtry]
+     $var[unth14;$try$splitText[$var[$sum[$var[row1];7] $sum[$var[column2];7]]]$catchwhitepyada1$endtry]
+     $var[some number 4;$sqrt[$multi[$sub[$var[column];$var[column2]];$sub[$var[column];$var[column2]]]]]
+     $var[unth22;$try$splitText[$var[$sum[$var[row1];-1] $sub[$var[column2];-1]]]$catchwhitepyada1$endtry]
+     $var[unth23;$try$splitText[$var[$sum[$var[row1];-2] $sub[$var[column2];-2]]]$catchwhitepyada1$endtry]
+     $var[unth24;$try$splitText[$var[$sum[$var[row1];-3] $sub[$var[column2];-3]]]$catchwhitepyada1$endtry]
+     $var[unth25;$try$splitText[$var[$sum[$var[row1];-4] $sub[$var[column2];-4]]]$catchwhitepyada1$endtry]
+     $var[unth26;$try$splitText[$var[$sum[$var[row1];-5] $sub[$var[column2];-5]]]$catchwhitepyada1$endtry]
+     $var[unth27;$try$splitText[$var[$sum[$var[row1];-6] $sub[$var[column2];-6]]]$catchwhitepyada1$endtry]
+     $var[unth28;$try$splitText[$var[$sum[$var[row1];-7] $sub[$var[column2];-7]]]$catchwhitepyada1$endtry]
+     
+
+$if[$getUserVar[Initial Position]==$message]
+$sendMessage[<@$authorID> Initial and Final move cant be Same]
+$stop
+$elseif[$checkContains[$getUserVar[Initial_Piece];whiteghoda1;whiteghoda2;whiteghoda3;whiteghoda4;whiteghoda5;whiteghoda6;whiteghoda7;whiteghoda8;whiteghoda9;whiteghoda10]==true]
+
+   $if[$checkContains[$var[row] $var[column];$sum[$var[row1];2] $sum[$var[column2];1];$sum[$var[row1];1] $sum[$var[column2];2];$sum[$var[row1];-1] $sum[$var[column2];2];$sum[$var[row1];-2] $sum[$var[column2];1];$sum[$var[row1];-2] $sum[$var[column2];-1];$sum[$var[row1];-2] $sum[$var[column2];-1];$sum[$var[row1];1] $sum[$var[column2];-2];$sum[$var[row1];-2] $sum[$var[column2];-1]]==true]
+          $textSplit[$getUserVar[piece position]; ]
+          $if[$checkContains[$splitText[$var[$var[row] $var[column]]];$eval[$var[black100]]]==true]
+          $else
+          $sendMessage[<@$authorID> Are you sure a knight can do that? `$var[row]:$var[column]`]
+          $stop
+          $endif
+   $else
+   $sendMessage[<@$authorID> Are you sure a knight can do that? `$var[row]:$var[column]`]
+   $stop
+   $endif
+   
+$elseif[$checkContains[$getUserVar[Initial_Piece];whiteunth1;whiteunth2;whiteunth3;whiteunth4;whiteunth5;whiteunth6;whiteunth7;whiteunth8;whiteunth9;whiteunth10]==true]
+
+     $if[$var[some number 3]!=$var[some number 4]]
+         $sendMessage[You cant move outside diagonals]
+         $stop
+     $elseif[$checkContains[$getUserVar[Initial Position];$sum[$var[row];-1] $sum[$var[column];1];$sum[$var[row];-2] $sum[$var[column];2];$sum[$var[row];-3] $sum[$var[column];3];$sum[$var[row];-4] $sum[$var[column];4];$sum[$var[row];-5] $sum[$var[column];5];$sum[$var[row];-6] $sum[$var[column];6];$sum[$var[row];-7] $sum[$var[column];7]]==true]
+   
+         $if[$var[some number 3]==1]
+
+            $if[$and[$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth15\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==2]
+            $if[$and[$var[unth15]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth16\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==3]
+
+            $if[$and[$var[unth15]==blank;$var[unth16]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth17\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==4]
+
+            $if[$and[$var[unth15]==blank;$var[unth16]==blank;$var[unth17]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth18\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==5]
+
+            $if[$and[$var[unth15]==blank;$var[unth16]==blank;$var[unth17]==blank;$var[unth18]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[hathi19\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==6]
+
+            $if[$and[$var[unth15]==blank;$var[unth16]==blank;$var[unth17]==blank;$var[unth18]==blank;$var[unth19]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth20\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==7]
+
+            $if[$and[$var[unth15]==blank;$var[unth16]==blank;$var[unth17]==blank;$var[unth18]==blank;$var[unth19]==blank;$var[unth20]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth21\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+          $endif
+   $elseif[$checkContains[$getUserVar[Initial Position];$sum[$var[row];-1] $sum[$var[column];-1];$sum[$var[row];-2] $sum[$var[column];-2];$sum[$var[row];-3] $sum[$var[column];-3];$sum[$var[row];-4] $sum[$var[column];-4];$sum[$var[row];-5] $sum[$var[column];-5];$sum[$var[row];-6] $sum[$var[column];-6];$sum[$var[row];-7] $sum[$var[column];-7]]==true]
+   
+     $textSplit[$getUserVar[piece position]; ]
+         $if[$var[some number 4]==1]
+
+            $if[$and[$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth22\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==2]
+            $if[$and[$var[unth22]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth23\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==3]
+
+            $if[$and[$var[unth22]==blank;$var[unth23]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth24\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==4]
+
+            $if[$and[$var[unth22]==blank;$var[unth23]==blank;$var[unth24]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth25\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==5]
+
+            $if[$and[$var[unth22]==blank;$var[unth23]==blank;$var[unth24]==blank;$var[unth25]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth26\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==6]
+
+            $if[$and[$var[unth22]==blank;$var[unth23]==blank;$var[unth24]==blank;$var[unth25]==blank;$var[unth26]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth27\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==7]
+
+            $if[$and[$var[unth22]==blank;$var[unth23]==blank;$var[unth24]==blank;$var[unth25]==blank;$var[unth26]==blank;$var[unth27]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth28\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+          $endif
+   $elseif[$checkContains[$getUserVar[Initial Position];$sum[$var[row];1] $sum[$var[column];-1];$sum[$var[row];2] $sum[$var[column];-2];$sum[$var[row];3] $sum[$var[column];-3];$sum[$var[row];4] $sum[$var[column];-4];$sum[$var[row];5] $sum[$var[column];-5];$sum[$var[row];6] $sum[$var[column];-6];$sum[$var[row];7] $sum[$var[column];-7]]==true]
+     $textSplit[$getUserVar[piece position]; ]
+         $if[$var[some number 3]==1]
+
+            $if[$and[$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth1\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==2]
+            $if[$and[$var[unth1]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth1\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==3]
+
+            $if[$and[$var[unth1]==blank;$var[unth2]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth2\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==4]
+
+            $if[$and[$var[unth1]==blank;$var[unth2]==blank;$var[unth3]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth3\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==5]
+
+            $if[$and[$var[unth1]==blank;$var[unth2]==blank;$var[unth3]==blank;$var[unth4]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth4\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==6]
+
+            $if[$and[$var[unth1]==blank;$var[unth2]==blank;$var[unth3]==blank;$var[unth4]==blank;$var[unth5]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth5\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 3]==7]
+
+            $if[$and[$var[unth1]==blank;$var[unth2]==blank;$var[unth3]==blank;$var[unth4]==blank;$var[unth5]==blank;$var[unth6]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth7\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+          $endif
+   $elseif[$checkContains[$getUserVar[Initial Position];$sum[$var[row];1] $sum[$var[column];1];$sum[$var[row];2] $sum[$var[column];2];$sum[$var[row];3] $sum[$var[column];3];$sum[$var[row];4] $sum[$var[column];4];$sum[$var[row];5] $sum[$var[column];5];$sum[$var[row];6] $sum[$var[column];6];$sum[$var[row];7] $sum[$var[column];7]]==true]
+     $textSplit[$getUserVar[piece position]; ]
+         $if[$var[some number 4]==1]
+
+            $if[$and[$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth8\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==2]
+            $if[$and[$var[unth8]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth9\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==3]
+
+            $if[$and[$var[unth8]==blank;$var[unth9]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth10\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==4]
+
+            $if[$and[$var[unth8]==blank;$var[unth9]==blank;$var[unth10]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth11\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==5]
+
+            $if[$and[$var[unth8]==blank;$var[unth9]==blank;$var[unth10]==blank;$var[unth11]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth12\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==6]
+
+            $if[$and[$var[unth8]==blank;$var[unth9]==blank;$var[unth10]==blank;$var[unth11]==blank;$var[unth12]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth13\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $elseif[$var[some number 4]==7]
+
+            $if[$and[$var[unth8]==blank;$var[unth9]==blank;$var[unth10]==blank;$var[unth11]==blank;$var[unth12]==blank;$var[unth13]==blank;$eval[%{DOL}%checkContains[%{DOL}%var[black100\]\;%{DOL}%var[unth14\]\]]==true]==true]
+            $else
+            $sendMessage[<@$authorID> Are you sure a bishop can do that? `$var[row]:$var[column]`]
+            $stop
+            $endif
+         $endif
+
+     $endif
+
+   
+   
+
+$endif
+
+$textSplit[$message; ]
+$var[row;$splitText[1]] $var[column;$splitText[2]]
+$textSplit[$getUserVar[Initial Position]; ]
+$var[row1;$splitText[1]] $var[column2;$splitText[2]]
+     $textSplit[$getUserVar[piece position]; ]
+     $var[hathi1;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-1]]]$catchwhitepyada1$endtry]
+     $var[hathi2;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-2]]]$catchwhitepyada1$endtry]
+     $var[hathi3;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-3]]]$catchwhitepyada1$endtry]
+     $var[hathi4;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-4]]]$catchwhitepyada1$endtry]
+     $var[hathi5;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-5]]]$catchwhitepyada1$endtry]
+     $var[hathi6;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-6]]]$catchwhitepyada1$endtry]
+     $var[hathi7;$try$splitText[$var[$sum[$var[row1];0] $sum[$var[column2];-7]]]$catchwhitepyada1$endtry]
+     $var[some number 1;$sqrt[$multi[$sub[$var[column];$var[column2]];$multi[$sub[$var[column];$var[column2]]]]]]
+     $var[hathi15;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];1]]]$catchwhitepyada1$endtry]
+     $var[hathi16;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];2]]]$catchwhitepyada1$endtry]
+     $var[hathi17;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];3]]]$catchwhitepyada1$endtry]
+     $var[hathi18;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];4]]]$catchwhitepyada1$endtry]
+     $var[hathi19;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];5]]]$catchwhitepyada1$endtry]
+     $var[hathi20;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];6]]]$catchwhitepyada1$endtry]
+     $var[hathi21;$try$splitText[$var[$sum[$var[row1];0] $sub[$var[column2];7]]]$catchwhitepyada1$endtry]
+
+     $var[hathi8;$try$splitText[$var[$sum[$var[row1];1] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi9;$try$splitText[$var[$sum[$var[row1];2] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi10;$try$splitText[$var[$sum[$var[row1];3] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi11;$try$splitText[$var[$sum[$var[row1];4] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi12;$try$splitText[$var[$sum[$var[row1];5] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi13;$try$splitText[$var[$sum[$var[row1];6] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi14;$try$splitText[$var[$sum[$var[row1];7] $sum[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[some number 2;$sqrt[$multi[$sub[$var[row];$var[row1]];$multi[$sub[$var[row];$var[row1]]]]]]
+     $var[hathi22;$try$splitText[$var[$sum[$var[row1];-1] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi23;$try$splitText[$var[$sum[$var[row1];-2] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi24;$try$splitText[$var[$sum[$var[row1];-3] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi25;$try$splitText[$var[$sum[$var[row1];-4] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi26;$try$splitText[$var[$sum[$var[row1];-5] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi27;$try$splitText[$var[$sum[$var[row1];-6] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+     $var[hathi28;$try$splitText[$var[$sum[$var[row1];-7] $sub[$var[column2];0]]]$catchwhitepyada1$endtry]
+
+     $var[unth1;$try$splitText[$var[$sum[$var[row1];1] $sum[$var[column2];-1]]]$catchwhitepyada1$endtry]
+     $var[unth2;$try$splitText[$var[$sum[$var[row1];2] $sum[$var[column2];-2]]]$catchwhitepyada1$endtry]
+     $var[unth3;$try$splitText[$var[$sum[$var[row1];3] $sum[$var[column2];-3]]]$catchwhitepyada1$endtry]
+     $var[unth4;$try$splitText[$var[$sum[$var[row1];4] $sum[$var[column2];-4]]]$catchwhitepyada1$endtry]
+     $var[unth5;$try$splitText[$var[$sum[$var[row1];5] $sum[$var[column2];-5]]]$catchwhitepyada1$endtry]
+     $var[unth6;$try$splitText[$var[$sum[$var[row1];6] $sum[$var[column2];-6]]]$catchwhitepyada1$endtry]
+     $var[unth7;$try$splitText[$var[$sum[$var[row1];7] $sum[$var[column2];-7]]]$catchwhitepyada1$endtry]
+     $var[some number 3;$sqrt[$multi[$sub[$var[row];$var[row1]];$sub[$var[row];$var[row1]]]]]
+     $var[unth15;$try$splitText[$var[$sum[$var[row1];-1] $sub[$var[column2];1]]]$catchwhitepyada1$endtry]
+     $var[unth16;$try$splitText[$var[$sum[$var[row1];-2] $sub[$var[column2];2]]]$catchwhitepyada1$endtry]
+     $var[unth17;$try$splitText[$var[$sum[$var[row1];-3] $sub[$var[column2];3]]]$catchwhitepyada1$endtry]
+     $var[unth18;$try$splitText[$var[$sum[$var[row1];-4] $sub[$var[column2];4]]]$catchwhitepyada1$endtry]
+     $var[unth19;$try$splitText[$var[$sum[$var[row1];-5] $sub[$var[column2];5]]]$catchwhitepyada1$endtry]
+     $var[unth20;$try$splitText[$var[$sum[$var[row1];-6] $sub[$var[column2];6]]]$catchwhitepyada1$endtry]
+     $var[unth21;$try$splitText[$var[$sum[$var[row1];-7] $sub[$var[column2];7]]]$catchwhitepyada1$endtry]
+
+     $var[unth8;$try$splitText[$var[$sum[$var[row1];1] $sum[$var[column2];1]]]$catchwhitepyada1$endtry]
+     $var[unth9;$try$splitText[$var[$sum[$var[row1];2] $sum[$var[column2];2]]]$catchwhitepyada1$endtry]
+     $var[unth10;$try$splitText[$var[$sum[$var[row1];3] $sum[$var[column2];3]]]$catchwhitepyada1$endtry]
+     $var[unth11;$try$splitText[$var[$sum[$var[row1];4] $sum[$var[column2];4]]]$catchwhitepyada1$endtry]
+     $var[unth12;$try$splitText[$var[$sum[$var[row1];5] $sum[$var[column2];5]]]$catchwhitepyada1$endtry]
+     $var[unth13;$try$splitText[$var[$sum[$var[row1];6] $sum[$var[column2];6]]]$catchwhitepyada1$endtry]
+     $var[unth14;$try$splitText[$var[$sum[$var[row1];7] $sum[$var[column2];7]]]$catchwhitepyada1$endtry]
+     $var[some number 4;$sqrt[$multi[$sub[$var[column];$var[column2]];$sub[$var[column];$var[column2]]]]]
+     $var[unth22;$try$splitText[$var[$sum[$var[row1];-1] $sub[$var[column2];-1]]]$catchwhitepyada1$endtry]
+     $var[unth23;$try$splitText[$var[$sum[$var[row1];-2] $sub[$var[column2];-2]]]$catchwhitepyada1$endtry]
+     $var[unth24;$try$splitText[$var[$sum[$var[row1];-3] $sub[$var[column2];-3]]]$catchwhitepyada1$endtry]
+     $var[unth25;$try$splitText[$var[$sum[$var[row1];-4] $sub[$var[column2];-4]]]$catchwhitepyada1$endtry]
+     $var[unth26;$try$splitText[$var[$sum[$var[row1];-5] $sub[$var[column2];-5]]]$catchwhitepyada1$endtry]
+     $var[unth27;$try$splitText[$var[$sum[$var[row1];-6] $sub[$var[column2];-6]]]$catchwhitepyada1$endtry]
+     $var[unth28;$try$splitText[$var[$sum[$var[row1];-7] $sub[$var[column2];-7]]]$catchwhitepyada1$endtry]
+     
+
+
+
+
+
+$deleteMessage[$channelID;$messageID]
+
+$var[Final;$var[$message]]
+
+$var[Chess 1;$replaceText[%{DOL}%splitText[1\] %{DOL}%splitText[2\] %{DOL}%splitText[3\] %{DOL}%splitText[4\] %{DOL}%splitText[5\] %{DOL}%splitText[6\] %{DOL}%splitText[7\] %{DOL}%splitText[8\] %{DOL}%splitText[9\] %{DOL}%splitText[10\] %{DOL}%splitText[11\] %{DOL}%splitText[12\] %{DOL}%splitText[13\] %{DOL}%splitText[14\] %{DOL}%splitText[15\] %{DOL}%splitText[16\] %{DOL}%splitText[17\] %{DOL}%splitText[18\] %{DOL}%splitText[19\] %{DOL}%splitText[20\] %{DOL}%splitText[21\] %{DOL}%splitText[22\] %{DOL}%splitText[23\] %{DOL}%splitText[24\] %{DOL}%splitText[25\] %{DOL}%splitText[26\] %{DOL}%splitText[27\] %{DOL}%splitText[28\] %{DOL}%splitText[29\] %{DOL}%splitText[30\] %{DOL}%splitText[31\] %{DOL}%splitText[32\] %{DOL}%splitText[33\] %{DOL}%splitText[34\] %{DOL}%splitText[35\] %{DOL}%splitText[36\] %{DOL}%splitText[37\] %{DOL}%splitText[38\] %{DOL}%splitText[39\] %{DOL}%splitText[40\] %{DOL}%splitText[41\] %{DOL}%splitText[42\] %{DOL}%splitText[43\] %{DOL}%splitText[44\] %{DOL}%splitText[45\] %{DOL}%splitText[46\] %{DOL}%splitText[47\] %{DOL}%splitText[48\] %{DOL}%splitText[49\] %{DOL}%splitText[50\] %{DOL}%splitText[51\] %{DOL}%splitText[52\] %{DOL}%splitText[53\] %{DOL}%splitText[54\] %{DOL}%splitText[55\] %{DOL}%splitText[56\] %{DOL}%splitText[57\] %{DOL}%splitText[58\] %{DOL}%splitText[59\] %{DOL}%splitText[60\] %{DOL}%splitText[61\] %{DOL}%splitText[62\] %{DOL}%splitText[63\] %{DOL}%splitText[64\] ;%{DOL}%splitText[$var[Final]\];%{DOL}%getUserVar[Initial_Piece\]]]
+
+$textSplit[$var[Chess 1]; ]
+$var[Chess 2;$textSplit[$getUserVar[piece position]; ]$eval[$var[Chess 1]]]
+
+$var[piece final;$var[Chess 2]]
+
+$var[Chess 3;$replaceText[$var[piece final];lastmove;blank]]
+
+$setUserVar[piece position;$var[Chess 3]]
+
+$textSplit[$var[piece final]; ]
+$var[piece final final;
+> 1️⃣ $var[$splitText[1]1] $var[$splitText[2]2] $var[$splitText[3]1] $var[$splitText[4]2] $var[$splitText[5]1] $var[$splitText[6]2] $var[$splitText[7]1] $var[$splitText[8]2]
+> 2️⃣ $var[$splitText[9]2] $var[$splitText[10]1] $var[$splitText[11]2] $var[$splitText[12]1] $var[$splitText[13]2] $var[$splitText[14]1] $var[$splitText[15]2] $var[$splitText[16]1] 
+> 3️⃣ $var[$splitText[17]1] $var[$splitText[18]2] $var[$splitText[19]1] $var[$splitText[20]2] $var[$splitText[21]1] $var[$splitText[22]2] $var[$splitText[23]1] $var[$splitText[24]2] 
+> 4️⃣ $var[$splitText[25]2] $var[$splitText[26]1] $var[$splitText[27]2] $var[$splitText[28]1] $var[$splitText[29]2] $var[$splitText[30]1] $var[$splitText[31]2] $var[$splitText[32]1]
+> 5️⃣ $var[$splitText[33]1] $var[$splitText[34]2] $var[$splitText[35]1] $var[$splitText[36]2] $var[$splitText[37]1] $var[$splitText[38]2] $var[$splitText[39]1] $var[$splitText[40]2]
+> 6️⃣ $var[$splitText[41]2] $var[$splitText[42]1] $var[$splitText[43]2] $var[$splitText[44]1] $var[$splitText[45]2] $var[$splitText[46]1] $var[$splitText[47]2] $var[$splitText[48]1]
+> 7️⃣ $var[$splitText[49]1] $var[$splitText[50]2] $var[$splitText[51]1] $var[$splitText[52]2] $var[$splitText[53]1] $var[$splitText[54]2] $var[$splitText[55]1] $var[$splitText[56]2]
+> 8️⃣ $var[$splitText[57]2] $var[$splitText[58]1] $var[$splitText[59]2] $var[$splitText[60]1] $var[$splitText[61]2] $var[$splitText[62]1] $var[$splitText[63]2] $var[$splitText[64]1]
+> ||猫 || :regional_indicator_a: :regional_indicator_b: :regional_indicator_c: :regional_indicator_d: :regional_indicator_e: :regional_indicator_f: :regional_indicator_g: :regional_indicator_h: 
+
+]
+
+$textSplit[$getUserVar[ChessPlayers]; ]
+$var[msg;$sendEmbedMessage[$channelID;;Kat vs $username;;$var[piece final final];000000;;;;;;;;yes]]
+
+
+$setUserVar[turn;Initial $authorID]
+
+$var[initial move;$splitText[1]$splitText[2]]
+$var[final move;$splitText[3]$splitText[4]]
+
+$async[one]
+$replyIn[1]
+$var[message 5;$sendEmbedMessage[$channelID;;Kat is Thinking;;Please give Kat 5-6 seconds;ff0000;Kat;$userAvatar[$botID];;;;;;yes]]
+$endasync
+$async[9]
+$replyIn[6]
+$deleteMessage[$channelID;$var[message 5]]
+$endasync 
+$textSplit[$getUserVar[piece position]; ]
+
+$var[line1;$splitText[1] $splitText[2] $splitText[3] $splitText[4] $splitText[5] $splitText[6] $splitText[7] $splitText[8]]
+$var[line2;$splitText[9] $splitText[10] $splitText[11] $splitText[12] $splitText[13] $splitText[14] $splitText[15] $splitText[16]]
+$var[line3;$splitText[17] $splitText[18] $splitText[19] $splitText[20] $splitText[21] $splitText[22] $splitText[23] $splitText[24]]
+$var[line4;$splitText[25] $splitText[26] $splitText[27] $splitText[28] $splitText[29] $splitText[30] $splitText[31] $splitText[32]]
+$var[line5;$splitText[33] $splitText[34] $splitText[35] $splitText[36] $splitText[37] $splitText[38] $splitText[39] $splitText[40]]
+$var[line6;$splitText[41] $splitText[42] $splitText[43] $splitText[44] $splitText[45] $splitText[46] $splitText[47] $splitText[48]]
+$var[line7;$splitText[49] $splitText[50] $splitText[51] $splitText[52] $splitText[53] $splitText[54] $splitText[55] $splitText[56]]
+$var[line8;$splitText[57] $splitText[58] $splitText[59] $splitText[60] $splitText[61] $splitText[62] $splitText[63] $splitText[64]]
+
+$var[line11;$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$replaceText[$var[line1]/$var[line2]/$var[line3]/$var[line4]/$var[line5]/$var[line6]/$var[line7]/$var[line8];blank blank blank blank blank blank blank blank;8];blank blank blank blank blank blank blank;7];blank blank blank blank blank blank;6];blank blank blank blank blank;5];blank blank blank blank;4];blank blank blank;3];blank blank;2];blank;1];blackpyada1;p];blackpyada2;p];blackpyada3;p];blackpyada4;p];blackpyada5;p];blackpyada6;p];blackpyada7;p];blackpyada8;p];whitepyada1;P];whitepyada2;P];whitepyada3;P];whitepyada4;P];whitepyada5;P];whitepyada6;P];whitepyada7;P];whitepyada8;P];blackhathi1;r];blackhathi2;r];blackhathi3;r];blackhathi4;r];blackhathi5;r];blackhathi6;r];blackhathi7;r];blackhathi8;r];whitehathi1;R];whitehathi2;R];whitehathi3;R];whitehathi4;R];whitehathi5;R];whitehathi6;R];whitehathi7;R];whitehathi8;R];blackghoda1;n];blackghoda2;n];blackghoda3;n];blackghoda4;n];blackghoda5;n];blackghoda6;n];blackghoda7;n];blackghoda8;n];whiteghoda1;N];whiteghoda2;N];whiteghoda3;N];whiteghoda4;N];whiteghoda5;N];whiteghoda6;N];whiteghoda7;N];whiteghoda8;N];blackunth1;b];blackunth2;b];blackunth3;b];blackunth4;b];blackunth5;b];blackunth6;b];blackunth7;b];blackunth8;b];whiteunth1;B];whiteunth2;B];whiteunth3;B];whiteunth4;B];whiteunth5;B];whiteunth6;B];whiteunth7;B];whiteunth8;B];blackwazeer1;q];blackwazeer2;q];blackwazeer3;q];blackwazeer4;q];blackwazeer5;q];blackwazeer6;q];blackwazeer7;q];blackwazeer8;q];whitewazeer1;Q];whitewazeer2;Q];whitewazeer3;Q];whitewazeer4;Q];whitewazeer5;Q];whitewazeer6;Q];whitewazeer7;Q];whitewazeer8;Q];blackraja;k;1];whiteraja;K;1];blackwazeer;q;1];whitewazeer;Q;1]]
+
+$var[fen;$replaceText[$var[line11]; ;] b KQkq - 0 1]
+
+$httpGet[https://stockfish.online/api/s/v2.php?fen=$var[fen]&depth=11]
+$var[result;$httpResult]
+$jsonParse[$var[result]]
+$textSplit[$json[bestmove]; ]
+$textSplit[$splitText[2];]
+$var[initial move;$splitText[1]$splitText[2]]
+$var[final move;$splitText[3]$splitText[4]]
+$textSplit[$getUserVar[piece position]; ]
+$var[INITIAL PIECE;$splitText[$var[$var[initial move]]]]
+$var[Chess 11;$replaceText[%{DOL}%splitText[1\] %{DOL}%splitText[2\] %{DOL}%splitText[3\] %{DOL}%splitText[4\] %{DOL}%splitText[5\] %{DOL}%splitText[6\] %{DOL}%splitText[7\] %{DOL}%splitText[8\] %{DOL}%splitText[9\] %{DOL}%splitText[10\] %{DOL}%splitText[11\] %{DOL}%splitText[12\] %{DOL}%splitText[13\] %{DOL}%splitText[14\] %{DOL}%splitText[15\] %{DOL}%splitText[16\] %{DOL}%splitText[17\] %{DOL}%splitText[18\] %{DOL}%splitText[19\] %{DOL}%splitText[20\] %{DOL}%splitText[21\] %{DOL}%splitText[22\] %{DOL}%splitText[23\] %{DOL}%splitText[24\] %{DOL}%splitText[25\] %{DOL}%splitText[26\] %{DOL}%splitText[27\] %{DOL}%splitText[28\] %{DOL}%splitText[29\] %{DOL}%splitText[30\] %{DOL}%splitText[31\] %{DOL}%splitText[32\] %{DOL}%splitText[33\] %{DOL}%splitText[34\] %{DOL}%splitText[35\] %{DOL}%splitText[36\] %{DOL}%splitText[37\] %{DOL}%splitText[38\] %{DOL}%splitText[39\] %{DOL}%splitText[40\] %{DOL}%splitText[41\] %{DOL}%splitText[42\] %{DOL}%splitText[43\] %{DOL}%splitText[44\] %{DOL}%splitText[45\] %{DOL}%splitText[46\] %{DOL}%splitText[47\] %{DOL}%splitText[48\] %{DOL}%splitText[49\] %{DOL}%splitText[50\] %{DOL}%splitText[51\] %{DOL}%splitText[52\] %{DOL}%splitText[53\] %{DOL}%splitText[54\] %{DOL}%splitText[55\] %{DOL}%splitText[56\] %{DOL}%splitText[57\] %{DOL}%splitText[58\] %{DOL}%splitText[59\] %{DOL}%splitText[60\] %{DOL}%splitText[61\] %{DOL}%splitText[62\] %{DOL}%splitText[63\] %{DOL}%splitText[64\] ;%{DOL}%splitText[$var[$var[final move]]\];$var[INITIAL PIECE]]]
+$var[Chess 22;$textSplit[$getUserVar[piece position]; ]$eval[$var[Chess 11]]]
+
+$textSplit[$var[22]; ]
+$var[Chess 33;$replaceText[%{DOL}%splitText[1\] %{DOL}%splitText[2\] %{DOL}%splitText[3\] %{DOL}%splitText[4\] %{DOL}%splitText[5\] %{DOL}%splitText[6\] %{DOL}%splitText[7\] %{DOL}%splitText[8\] %{DOL}%splitText[9\] %{DOL}%splitText[10\] %{DOL}%splitText[11\] %{DOL}%splitText[12\] %{DOL}%splitText[13\] %{DOL}%splitText[14\] %{DOL}%splitText[15\] %{DOL}%splitText[16\] %{DOL}%splitText[17\] %{DOL}%splitText[18\] %{DOL}%splitText[19\] %{DOL}%splitText[20\] %{DOL}%splitText[21\] %{DOL}%splitText[22\] %{DOL}%splitText[23\] %{DOL}%splitText[24\] %{DOL}%splitText[25\] %{DOL}%splitText[26\] %{DOL}%splitText[27\] %{DOL}%splitText[28\] %{DOL}%splitText[29\] %{DOL}%splitText[30\] %{DOL}%splitText[31\] %{DOL}%splitText[32\] %{DOL}%splitText[33\] %{DOL}%splitText[34\] %{DOL}%splitText[35\] %{DOL}%splitText[36\] %{DOL}%splitText[37\] %{DOL}%splitText[38\] %{DOL}%splitText[39\] %{DOL}%splitText[40\] %{DOL}%splitText[41\] %{DOL}%splitText[42\] %{DOL}%splitText[43\] %{DOL}%splitText[44\] %{DOL}%splitText[45\] %{DOL}%splitText[46\] %{DOL}%splitText[47\] %{DOL}%splitText[48\] %{DOL}%splitText[49\] %{DOL}%splitText[50\] %{DOL}%splitText[51\] %{DOL}%splitText[52\] %{DOL}%splitText[53\] %{DOL}%splitText[54\] %{DOL}%splitText[55\] %{DOL}%splitText[56\] %{DOL}%splitText[57\] %{DOL}%splitText[58\] %{DOL}%splitText[59\] %{DOL}%splitText[60\] %{DOL}%splitText[61\] %{DOL}%splitText[62\] %{DOL}%splitText[63\] %{DOL}%splitText[64\];%{DOL}%splitText[$var[$var[initial move]]\];lastmove]]
+$var[Chess 44;$textSplit[$var[Chess 22]; ]$eval[$var[Chess 33]]]
+
+$textSplit[$var[44]; ]
+$var[Chess 55;$replaceText[%{DOL}%splitText[1\] %{DOL}%splitText[2\] %{DOL}%splitText[3\] %{DOL}%splitText[4\] %{DOL}%splitText[5\] %{DOL}%splitText[6\] %{DOL}%splitText[7\] %{DOL}%splitText[8\] %{DOL}%splitText[9\] %{DOL}%splitText[10\] %{DOL}%splitText[11\] %{DOL}%splitText[12\] %{DOL}%splitText[13\] %{DOL}%splitText[14\] %{DOL}%splitText[15\] %{DOL}%splitText[16\] %{DOL}%splitText[17\] %{DOL}%splitText[18\] %{DOL}%splitText[19\] %{DOL}%splitText[20\] %{DOL}%splitText[21\] %{DOL}%splitText[22\] %{DOL}%splitText[23\] %{DOL}%splitText[24\] %{DOL}%splitText[25\] %{DOL}%splitText[26\] %{DOL}%splitText[27\] %{DOL}%splitText[28\] %{DOL}%splitText[29\] %{DOL}%splitText[30\] %{DOL}%splitText[31\] %{DOL}%splitText[32\] %{DOL}%splitText[33\] %{DOL}%splitText[34\] %{DOL}%splitText[35\] %{DOL}%splitText[36\] %{DOL}%splitText[37\] %{DOL}%splitText[38\] %{DOL}%splitText[39\] %{DOL}%splitText[40\] %{DOL}%splitText[41\] %{DOL}%splitText[42\] %{DOL}%splitText[43\] %{DOL}%splitText[44\] %{DOL}%splitText[45\] %{DOL}%splitText[46\] %{DOL}%splitText[47\] %{DOL}%splitText[48\] %{DOL}%splitText[49\] %{DOL}%splitText[50\] %{DOL}%splitText[51\] %{DOL}%splitText[52\] %{DOL}%splitText[53\] %{DOL}%splitText[54\] %{DOL}%splitText[55\] %{DOL}%splitText[56\] %{DOL}%splitText[57\] %{DOL}%splitText[58\] %{DOL}%splitText[59\] %{DOL}%splitText[60\] %{DOL}%splitText[61\] %{DOL}%splitText[62\] %{DOL}%splitText[63\] %{DOL}%splitText[64\];lastmove;blank]]
+$var[Chess 66;$textSplit[$var[Chess 44]; ]$eval[$var[Chess 33]]]
+
+$setUserVar[piece position;$replaceText[$var[Chess 66];lastmove;blank]]
+
+$async[two]
+$replyIn[3]
+$textSplit[$var[Chess 44]; ]
+$var[piece final final2;
+> 8️⃣ $var[$splitText[1]1] $var[$splitText[2]2] $var[$splitText[3]1] $var[$splitText[4]2] $var[$splitText[5]1] $var[$splitText[6]2] $var[$splitText[7]1] $var[$splitText[8]2]
+> 7️⃣ $var[$splitText[9]2] $var[$splitText[10]1] $var[$splitText[11]2] $var[$splitText[12]1] $var[$splitText[13]2] $var[$splitText[14]1] $var[$splitText[15]2] $var[$splitText[16]1] 
+> 6️⃣ $var[$splitText[17]1] $var[$splitText[18]2] $var[$splitText[19]1] $var[$splitText[20]2] $var[$splitText[21]1] $var[$splitText[22]2] $var[$splitText[23]1] $var[$splitText[24]2] 
+> 5️⃣ $var[$splitText[25]2] $var[$splitText[26]1] $var[$splitText[27]2] $var[$splitText[28]1] $var[$splitText[29]2] $var[$splitText[30]1] $var[$splitText[31]2] $var[$splitText[32]1]
+> 4️⃣ $var[$splitText[33]1] $var[$splitText[34]2] $var[$splitText[35]1] $var[$splitText[36]2] $var[$splitText[37]1] $var[$splitText[38]2] $var[$splitText[39]1] $var[$splitText[40]2]
+> 3️⃣ $var[$splitText[41]2] $var[$splitText[42]1] $var[$splitText[43]2] $var[$splitText[44]1] $var[$splitText[45]2] $var[$splitText[46]1] $var[$splitText[47]2] $var[$splitText[48]1]
+> 2️⃣ $var[$splitText[49]1] $var[$splitText[50]2] $var[$splitText[51]1] $var[$splitText[52]2] $var[$splitText[53]1] $var[$splitText[54]2] $var[$splitText[55]1] $var[$splitText[56]2]
+> 1️⃣ $var[$splitText[57]2] $var[$splitText[58]1] $var[$splitText[59]2] $var[$splitText[60]1] $var[$splitText[61]2] $var[$splitText[62]1] $var[$splitText[63]2] $var[$splitText[64]1]
+> ||猫 || :regional_indicator_a: :regional_indicator_b: :regional_indicator_c: :regional_indicator_d: :regional_indicator_e: :regional_indicator_f: :regional_indicator_g: :regional_indicator_h: 
+
+$var[initial move] --> $var[final move]
+
+
+ok
+]
+
+$var[message;$sendEmbedMessage[$channelID;<@$authorID>;Kat vs $username;;
+$var[piece final final2]
+;ffffff;$displayName;$authorAvatar;;;;;;yes]]
+$endasync
+$async[three]
+$replyIn[4]
+$newSelectMenu[$authorID-ChessBot-1;1;1;Initial Move A-B;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;A1;1 1;A1;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;A2;2 1;A2;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;A3;3 1;A3;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;A4;4 1;A4;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;A5;5 1;A5;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;A6;6 1;A6;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;A7;7 1;A7;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;A8;8 1;A8;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;B1;1 2;B1;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;B2;2 2;B2;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;B3;3 2;B3;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;B4;4 2;B4;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;B5;5 2;B5;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;B6;6 2;B6;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;B7;7 2;B7;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-1;B8;8 2;B8;;;$var[message]]
+$newSelectMenu[$authorID-ChessBot-2;1;1;Initial Move C-D;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;C1;1 3;C1;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;C2;2 3;C2;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;C3;3 3;C3;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;C4;4 3;C4;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;C5;5 3;C5;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;C6;6 3;C6;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;C7;7 3;C7;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;C8;8 3;C8;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;D1;1 4;D1;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;D2;2 4;D2;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;D3;3 4;D3;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;D4;4 4;D4;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;D5;5 4;D5;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;D6;6 4;D6;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;D7;7 4;D7;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-2;D8;8 4;D8;;;$var[message]]
+$newSelectMenu[$authorID-ChessBot-3;1;1;Initial Move E-F;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;E1;1 5;E1;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;E2;2 5;E2;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;E3;3 5;E3;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;E4;4 5;E4;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;E5;5 5;E5;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;E6;6 5;E6;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;E7;7 5;E7;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;E8;8 5;E8;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;F1;1 6;F1;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;F2;2 6;F2;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;F3;3 6;F3;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;F4;4 6;F4;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;F5;5 6;F5;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;F6;6 6;F6;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;F7;7 6;F7;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-3;F8;8 6;F8;;;$var[message]]
+$newSelectMenu[$authorID-ChessBot-4;1;1;Initial Move G-H;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;G1;1 7;G1;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;G2;2 7;G2;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;G3;3 7;G3;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;G4;4 7;G4;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;G5;5 7;G5;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;G6;6 7;G6;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;G7;7 7;G7;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;G8;8 7;G8;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;H1;1 8;H1;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;H2;2 8;H2;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;H3;3 8;H3;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;H4;4 8;H4;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;H5;5 8;H5;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;H6;6 8;H6;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;H7;7 8;H7;;;$var[message]]
+$addSelectMenuOption[$authorID-ChessBot-4;H8;8 8;H8;;;$var[message]]
+$endasync
+
+$endif
+$endif
+$endif
