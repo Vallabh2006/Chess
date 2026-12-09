@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.vallabh.chess'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['Chess']
+        }
+    }
+}
+
+application {
+    mainClass = 'Chess'
+}
+
+tasks.named('run') {
+    standardInput = System.in
+}
