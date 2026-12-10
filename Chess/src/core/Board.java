@@ -1,3 +1,5 @@
+package src.core;
+
 public class Board {
 
     char[][] grid = {

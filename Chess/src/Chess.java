@@ -1,3 +1,7 @@
+package src;
+
+import src.core.Board;
+
 import java.util.Scanner;
 
 public class Chess {
