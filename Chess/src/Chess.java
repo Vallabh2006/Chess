@@ -5,15 +5,13 @@ import src.core.Board;
 import java.util.Scanner;
 
 public class Chess {
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) {
         Board board = new Board();
         Scanner sc = new Scanner(System.in);
 
         printBoard(board);
 
         while (true) {
-            Thread.sleep(1000);
-
             System.out.println("Enter a move (format <piece><oldpos><newpos> eg: Ng1f3):");
             String move = sc.nextLine();
 
