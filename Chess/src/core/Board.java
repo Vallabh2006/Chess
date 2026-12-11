@@ -1,8 +1,16 @@
 package src.core;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.ToString;
+import org.jetbrains.annotations.NotNull;
+
+@Getter
+@ToString
+@EqualsAndHashCode
 public class Board {
 
-    char[][] grid = {
+    char @NotNull [][] grid = {
             {'r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'}, // 8
             {'p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'}, // 7
             {'.', '.', '.', '.', '.', '.', '.', '.'}, // 6
@@ -14,11 +22,7 @@ public class Board {
         //    a    b    c    d    e    f    g    h
     };
 
-    public char[][] getGrid() {
-        return grid;
-    }
-
-    public void processMovement(String movement) {
+    public void processMovement(@NotNull String movement) {
         // format (for now) -> <piece> <oldPosition> <newPosition>
         // eg: Ng1f3 will move knight from g1 to f3
 

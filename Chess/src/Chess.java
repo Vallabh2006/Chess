@@ -1,5 +1,6 @@
 package src;
 
+import org.jetbrains.annotations.NotNull;
 import src.core.Board;
 
 import java.util.Scanner;
@@ -15,7 +16,7 @@ public class Chess {
             System.out.println("Enter a move (format <piece><oldpos><newpos> eg: Ng1f3):");
             String move = sc.nextLine();
 
-            if (move.equalsIgnoreCase("quit"))
+            if (move == null || move.isBlank()|| move.equalsIgnoreCase("quit"))
                 break;
 
             board.processMovement(move);
@@ -27,7 +28,7 @@ public class Chess {
         sc.close();
     }
 
-    private static void printBoard(Board board) {
+    private static void printBoard(@NotNull Board board) {
         String clearSequence = "\033[H\033[2J"; // clears the terminal
         System.out.print(clearSequence);
         System.out.flush();
