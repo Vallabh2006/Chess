@@ -39,6 +39,11 @@ public class Board {
         if (grid[oldRow][oldCol] != symbol)
             throw new IllegalArgumentException("No matching piece found at this square!");
 
+        char destination = grid[newRow][newCol];
+
+        if (destination != '.' && Character.isUpperCase(destination) == Character.isUpperCase(symbol))
+            throw new IllegalArgumentException("Cannot capture your own piece!");
+
         movePiece(oldRow, oldCol, newRow, newCol);
     }
 
