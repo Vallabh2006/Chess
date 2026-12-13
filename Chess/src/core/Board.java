@@ -26,41 +26,32 @@ public class Board {
         // format (for now) -> <piece> <oldPosition> <newPosition>
         // eg: Ng1f3 will move knight from g1 to f3
 
-       char piece = movement.toCharArray()[0];
-       String oldPosition = movement.substring(1, 3);
-       String newPosition = movement.substring(3, 5);
+        Move move = new Move(movement);
+        char symbol = move.getSymbol();
+        String oldPosition = move.getOldPos();
+        String newPosition = move.getNewPos();
 
-       boolean pieceFound = false;
-       boolean oldPosCorrect = false;
-       int oldIpos = 0;
-       int oldJpos = 0;
+        int oldRow = getRow(oldPosition);
+        int oldCol = getColumn(oldPosition);
+        int newRow = getRow(newPosition);
+        int newCol = getColumn(newPosition);
 
-        for (int i = 0; i < 8; i++) {
-            for (int j = 0; j < 8; j++) {
-                if (grid[i][j] == piece) {
-                    pieceFound = true;
+        if (grid[oldRow][oldCol] != symbol)
+            throw new IllegalArgumentException("No matching piece found at this square!");
 
-                    oldJpos = oldPosition.charAt(0) - 'a';
-
-                    oldIpos = 8 - Character.getNumericValue(oldPosition.toCharArray()[1]);
-
-                    if (i == oldIpos && j == oldJpos)
-                        oldPosCorrect = true;
-                }
-            }
-        }
-
-        if (!pieceFound)
-            throw new IllegalArgumentException("Please enter the correct piece that exists on the board!");
-        if (!oldPosCorrect) {
-            throw new IllegalArgumentException("No existing piece found at this square!");
-        }
-
-        grid[oldIpos][oldJpos] = '.';
-
-        int newIpos = 8 - Character.getNumericValue(newPosition.toCharArray()[1]);
-        int newJpos = newPosition.charAt(0) - 'a';
-        grid[newIpos][newJpos] = piece;
+        movePiece(oldRow, oldCol, newRow, newCol);
     }
 
+    private void movePiece(int oldRow, int oldCol, int newRow, int newCol) {
+        grid[newRow][newCol] = grid[oldRow][oldCol];
+        grid[oldRow][oldCol] = '.';
+    }
+
+    private int getRow(@NotNull String position) {
+        return 8 - Character.getNumericValue(position.charAt(1));
+    }
+
+    private int getColumn(@NotNull String position) {
+        return position.charAt(0) - 'a';
+    }
 }
