@@ -22,32 +22,20 @@ public class Board {
         //    a    b    c    d    e    f    g    h
     };
 
-    public void processMovement(@NotNull String movement) {
-        // format (for now) -> <piece> <oldPosition> <newPosition>
-        // eg: Ng1f3 will move knight from g1 to f3
+    public char getPieceAt(String position) {
+        int row = getRow(position);
+        int col = getColumn(position);
 
-        Move move = new Move(movement);
-        char symbol = move.getSymbol();
-        String oldPosition = move.getOldPos();
-        String newPosition = move.getNewPos();
+        return grid[row][col];
+    }
 
+    public void movePiece(@NotNull String oldPosition, @NotNull String newPosition) {
         int oldRow = getRow(oldPosition);
         int oldCol = getColumn(oldPosition);
+
         int newRow = getRow(newPosition);
         int newCol = getColumn(newPosition);
 
-        if (grid[oldRow][oldCol] != symbol)
-            throw new IllegalArgumentException("No matching piece found at this square!");
-
-        char destination = grid[newRow][newCol];
-
-        if (destination != '.' && Character.isUpperCase(destination) == Character.isUpperCase(symbol))
-            throw new IllegalArgumentException("Cannot capture your own piece!");
-
-        movePiece(oldRow, oldCol, newRow, newCol);
-    }
-
-    private void movePiece(int oldRow, int oldCol, int newRow, int newCol) {
         grid[newRow][newCol] = grid[oldRow][oldCol];
         grid[oldRow][oldCol] = '.';
     }

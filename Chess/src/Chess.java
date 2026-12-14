@@ -2,12 +2,15 @@ package src;
 
 import org.jetbrains.annotations.NotNull;
 import src.core.Board;
+import src.core.Game;
 
 import java.util.Scanner;
 
 public class Chess {
     public static void main(String[] args) {
-        Board board = new Board();
+        Game game = new Game();
+        Board board = game.getBoard();
+
         Scanner sc = new Scanner(System.in);
 
         printBoard(board);
@@ -19,7 +22,7 @@ public class Chess {
             if (move == null || move.isBlank()|| move.equalsIgnoreCase("quit"))
                 break;
 
-            board.processMovement(move);
+            game.processMove(move);
             System.out.println("You entered: " + move);
 
             printBoard(board);
