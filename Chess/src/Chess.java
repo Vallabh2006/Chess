@@ -3,6 +3,7 @@ package src;
 import org.jetbrains.annotations.NotNull;
 import src.core.Board;
 import src.core.Game;
+import src.core.pieces.Piece;
 
 import java.util.Scanner;
 
@@ -38,7 +39,8 @@ public class Chess {
 
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
-                System.out.print(board.getGrid()[i][j] + "  ");
+                Piece cell = board.getGrid()[i][j];
+                System.out.print((cell == null ? '.' : cell.getSymbol()) + "  ");
             }
             System.out.println();
         }

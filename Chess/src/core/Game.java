@@ -3,6 +3,8 @@ package src.core;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
+import src.core.pieces.Piece;
+
 @Getter
 public class Game {
 
@@ -22,16 +24,16 @@ public class Game {
     public void processMove(@NotNull String movement) {
         Move move = new Move(movement);
 
-        char piece = board.getPieceAt(move.getOldPos());
+        Piece piece = board.getPieceAt(move.getOldPos());
 
-        if (piece != move.getSymbol()) {
+        if (piece == null || piece.getSymbol() != move.getSymbol()) {
             throw new IllegalArgumentException("No matching piece found at this Square!");
         }
 
-        char destination = board.getPieceAt(move.getNewPos());
+        Piece destination = board.getPieceAt(move.getNewPos());
 
-        if (destination != '.' &&
-                Character.isUpperCase(destination) == Character.isUpperCase(piece)) {
+        if (destination != null &&
+                destination.getOwnedBy().getPlayerSide() == piece.getOwnedBy().getPlayerSide()) {
             throw new IllegalArgumentException("Cannot capture your own piece");
         }
 

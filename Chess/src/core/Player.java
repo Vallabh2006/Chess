@@ -7,7 +7,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class Player {
 
-    enum PlayerSide {
+    public enum PlayerSide {
         WHITE,
         BLACK
     }
