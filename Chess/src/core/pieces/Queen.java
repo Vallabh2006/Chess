@@ -18,6 +18,25 @@ public class Queen extends Piece {
 
     @Override
     public boolean isValidMove(@NotNull Move movement, @NotNull MoveContext moveContext) {
-        return false;
+        int fromRow = getRow();
+        int fromCol = getCol();
+        int toRow = moveContext.getBoard().getRow(movement.getNewPos());
+        int toCol = moveContext.getBoard().getColumn(movement.getNewPos());
+
+        int dr = toRow - fromRow;
+        int dc = toCol - fromCol;
+
+        boolean straight = (dr == 0 || dc == 0) && !(dr == 0 && dc == 0);
+        boolean diagonal = Math.abs(dr) == Math.abs(dc) && dr != 0;
+
+        if (!straight && !diagonal) {
+            return false;
+        }
+
+        if (!moveContext.getBoard().isPathClear(fromRow, fromCol, toRow, toCol)) {
+            return false;
+        }
+
+        return !moveContext.isOccupiedByOwn(toRow, toCol, getOwnedBy().getPlayerSide());
     }
 }

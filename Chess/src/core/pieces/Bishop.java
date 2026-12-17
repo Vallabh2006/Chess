@@ -18,6 +18,22 @@ public class Bishop extends Piece {
 
     @Override
     public boolean isValidMove(@NotNull Move movement, @NotNull MoveContext moveContext) {
-        return false;
+        int fromRow = getRow();
+        int fromCol = getCol();
+        int toRow = moveContext.getBoard().getRow(movement.getNewPos());
+        int toCol = moveContext.getBoard().getColumn(movement.getNewPos());
+
+        int dr = Math.abs(toRow - fromRow);
+        int dc = Math.abs(toCol - fromCol);
+
+        if (dr == 0 || dr != dc) {
+            return false;
+        }
+
+        if (!moveContext.getBoard().isPathClear(fromRow, fromCol, toRow, toCol)) {
+            return false;
+        }
+
+        return !moveContext.isOccupiedByOwn(toRow, toCol, getOwnedBy().getPlayerSide());
     }
 }

@@ -18,6 +18,25 @@ public class Rook extends Piece {
 
     @Override
     public boolean isValidMove(@NotNull Move movement, @NotNull MoveContext moveContext) {
-        return false;
+        int fromRow = getRow();
+        int fromCol = getCol();
+        int toRow = moveContext.getBoard().getRow(movement.getNewPos());
+        int toCol = moveContext.getBoard().getColumn(movement.getNewPos());
+
+        int dr = toRow - fromRow;
+        int dc = toCol - fromCol;
+
+        if (dr != 0 && dc != 0) {
+            return false;
+        }
+        if (dr == 0 && dc == 0) {
+            return false;
+        }
+
+        if (!moveContext.getBoard().isPathClear(fromRow, fromCol, toRow, toCol)) {
+            return false;
+        }
+
+        return !moveContext.isOccupiedByOwn(toRow, toCol, getOwnedBy().getPlayerSide());
     }
 }

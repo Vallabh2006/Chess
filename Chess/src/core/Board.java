@@ -41,12 +41,89 @@ public class Board {
         piece.setPosition(newRow, newCol);
     }
 
-    private int getRow(@NotNull String position) {
+    public int getRow(@NotNull String position) {
         return 8 - Character.getNumericValue(position.charAt(1));
     }
 
-    private int getColumn(@NotNull String position) {
+    public int getColumn(@NotNull String position) {
         return position.charAt(0) - 'a';
+    }
+
+    public String positionAt(int row, int col) {
+        return "" + (char) ('a' + col) + (8 - row);
+    }
+
+    public void removePieceAt(int row, int col) {
+        grid[row][col] = null;
+    }
+
+    /**
+     * Returns true if all squares strictly between (r1,c1) and (r2,c2) are empty.
+     * Assumes the two squares lie on the same rank, file, or diagonal.
+     */
+    public boolean isPathClear(int r1, int c1, int r2, int c2) {
+        int dr = Integer.compare(r2, r1);
+        int dc = Integer.compare(c2, c1);
+        if (dr == 0 && dc == 0) {
+            return true;
+        }
+        int r = r1 + dr;
+        int c = c1 + dc;
+        while (r != r2 || c != c2) {
+            if (grid[r][c] != null) {
+                return false;
+            }
+            r += dr;
+            c += dc;
+        }
+        return true;
+    }
+
+    /**
+     * Returns true if the square (row, col) is attacked by any piece owned by bySide.
+     */
+    public boolean isSquareAttacked(int row, int col, Player.PlayerSide bySide) {
+        for (int r = 0; r < 8; r++) {
+            for (int c = 0; c < 8; c++) {
+                Piece piece = grid[r][c];
+                if (piece == null || piece.getOwnedBy().getPlayerSide() != bySide) {
+                    continue;
+                }
+                if (pieceAttacks(piece, r, c, row, col)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean pieceAttacks(Piece piece, int pr, int pc, int row, int col) {
+        int dr = row - pr;
+        int dc = col - pc;
+        Player.PlayerSide side = piece.getOwnedBy().getPlayerSide();
+
+        if (piece instanceof Pawn) {
+            int direction = side == Player.PlayerSide.WHITE ? -1 : 1;
+            return dr == direction && Math.abs(dc) == 1;
+        }
+        if (piece instanceof Knight) {
+            return (Math.abs(dr) == 1 && Math.abs(dc) == 2)
+                    || (Math.abs(dr) == 2 && Math.abs(dc) == 1);
+        }
+        if (piece instanceof King) {
+            return Math.max(Math.abs(dr), Math.abs(dc)) == 1;
+        }
+        if (piece instanceof Rook) {
+            return (dr == 0 || dc == 0) && isPathClear(pr, pc, row, col);
+        }
+        if (piece instanceof Bishop) {
+            return Math.abs(dr) == Math.abs(dc) && Math.abs(dr) > 0 && isPathClear(pr, pc, row, col);
+        }
+        if (piece instanceof Queen) {
+            return ((dr == 0 || dc == 0) || (Math.abs(dr) == Math.abs(dc) && Math.abs(dr) > 0))
+                    && isPathClear(pr, pc, row, col);
+        }
+        return false;
     }
 
     private void buildPieces() {
