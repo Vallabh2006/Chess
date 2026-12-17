@@ -2,6 +2,7 @@ package src.core.pieces;
 
 import org.jetbrains.annotations.NotNull;
 import src.core.Move;
+import src.core.MoveContext;
 import src.core.Player;
 
 public class King extends Piece {
@@ -16,7 +17,7 @@ public class King extends Piece {
     }
 
     @Override
-    public boolean isValidMove(@NotNull Move movement) {
+    public boolean isValidMove(@NotNull Move movement, @NotNull MoveContext moveContext) {
         return false;
     }
 }

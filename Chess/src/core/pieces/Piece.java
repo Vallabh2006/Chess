@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.ToString;
 import org.jetbrains.annotations.NotNull;
 import src.core.Move;
+import src.core.MoveContext;
 import src.core.Player;
 
 @Getter
@@ -28,5 +29,6 @@ public abstract class Piece {
 
     public abstract char getSymbol();
 
-    public abstract boolean isValidMove(@NotNull Move movement);
+    public abstract boolean isValidMove(@NotNull Move movement,
+                                        @NotNull MoveContext moveContext);
 }
